@@ -1,0 +1,8 @@
+{
+  "name": "Fast Target Co (General Trading)",
+  "description": "FAST TARGET CO combines general trading with next-generation digital solutions, helping businesses build stronger brands, smarter technology and unforgettable digital experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
