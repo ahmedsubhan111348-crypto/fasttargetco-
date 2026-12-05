@@ -39,21 +39,21 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-white rounded-3xl border border-slate-200/80 shadow-xl p-8 text-center">
-            <div className="w-14 h-14 mx-auto mb-5 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+        <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center p-6">
+          <div className="zg-glass-strong max-w-lg w-full p-8 text-center">
+            <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[var(--danger-bg)] text-[var(--danger)] flex items-center justify-center border border-[var(--danger-line)]">
               <AlertTriangle className="w-7 h-7" />
             </div>
-            <h2 className="font-display text-2xl font-bold text-slate-900 mb-2">
+            <h2 className="font-display text-2xl font-extrabold text-[var(--ink)] mb-2">
               Something went wrong
             </h2>
-            <p className="text-sm text-slate-600 mb-6 break-words">{friendlyMessage}</p>
+            <p className="text-sm text-[var(--mute)] mb-6 break-words font-medium">{friendlyMessage}</p>
             <button
               onClick={() => {
                 this.setState({ hasError: false, errorMessage: '' });
                 window.location.reload();
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors cursor-pointer"
+              className="zg-btn-primary inline-flex items-center gap-2 px-6 py-3 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               Reload Application

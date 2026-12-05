@@ -15,22 +15,20 @@ export const UiUxPage: React.FC<UiUxPageProps> = ({ onNavigate }) => {
   const stage = UIUX_STAGES[activeStageIdx];
 
   return (
-    <div className="pt-28 sm:pt-32 pb-24 space-y-20">
-      {/* Hero */}
+    <div className="pt-28 sm:pt-36 pb-20 space-y-20">
+      {/* Centered Hero */}
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <div className="text-xs font-bold uppercase tracking-widest text-blue-600">
-              UI/UX Design &amp; Brand Systems
-            </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.06]">
-              DESIGN SYSTEMS THAT TURN COMPLEX WORKFLOWS INTO CLARITY
+          <div className="zg-section-head-tight">
+            <div className="zg-kicker">UI/UX Design &amp; Brand Systems</div>
+            <h1 className="zg-hd-page">
+              Design systems that turn complex workflows into clarity
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="zg-hd-intro text-base sm:text-lg">
               We craft human-centered interfaces, tactile squircle component libraries, and cohesive
               brand identities that build immediate executive trust and lift conversion rates.
             </p>
-            <div className="pt-1 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
               <LuxuryButton
                 size="lg"
                 onClick={() => onNavigate('contact', 'UI/UX Design')}
@@ -53,16 +51,17 @@ export const UiUxPage: React.FC<UiUxPageProps> = ({ onNavigate }) => {
       {/* Interactive 6-Stage Framework + FAST TARGET Design Token Inspector TiltCard */}
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="text-xs font-bold uppercase tracking-widest text-sky-600">
-                6-Stage Product Design Framework
-              </div>
-              <h2 className="font-display text-3xl font-black text-slate-900">
-                PRECISION FROM RESEARCH TO FINAL PRODUCT
-              </h2>
+          <div className="zg-section-head">
+            <div className="zg-kicker">6-Stage Product Design Framework</div>
+            <h2 className="zg-hd">Precision from research to final product</h2>
+            <p className="zg-hd-intro text-sm sm:text-base">
+              Click any stage to inspect live design tokens, contrast targets, and grid rules.
+            </p>
+          </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {UIUX_STAGES.map((item, idx) => {
                   const active = idx === activeStageIdx;
                   return (
@@ -70,23 +69,25 @@ export const UiUxPage: React.FC<UiUxPageProps> = ({ onNavigate }) => {
                       key={item.name}
                       type="button"
                       onClick={() => setActiveStageIdx(idx)}
-                      className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`p-5 rounded-[24px] text-left cursor-pointer transition-all duration-300 ${
                         active
-                          ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white border-blue-500 shadow-lg'
-                          : 'bg-white text-slate-800 border-slate-200/80 hover:border-blue-300'
+                          ? 'zg-bg-grad text-[var(--ink-dark)] border border-[var(--plat-line-strong)] shadow-[var(--shadow-btn)] -translate-y-1'
+                          : 'zg-glass text-[var(--ink)] hover:-translate-y-1 hover:border-[var(--plat-line)]'
                       }`}
                     >
                       <div
                         className={`font-mono text-xs font-bold tabular-nums ${
-                          active ? 'text-sky-100' : 'text-blue-600'
+                          active ? 'text-[var(--ink-dark)]/80' : 'text-[var(--plat)]'
                         }`}
                       >
                         {item.step}
                       </div>
-                      <div className="font-display text-lg font-extrabold mt-0.5">{item.name}</div>
+                      <div className="font-display text-lg font-extrabold mt-1 leading-snug">
+                        {item.name}
+                      </div>
                       <p
-                        className={`text-xs mt-1 leading-relaxed ${
-                          active ? 'text-sky-50' : 'text-slate-600'
+                        className={`text-xs mt-1.5 leading-relaxed font-medium ${
+                          active ? 'text-[var(--ink-dark)]/85' : 'text-[var(--mute)]'
                         }`}
                       >
                         {item.summary}
@@ -98,14 +99,14 @@ export const UiUxPage: React.FC<UiUxPageProps> = ({ onNavigate }) => {
             </div>
 
             {/* FAST TARGET Design Token Inspector TiltCard */}
-            <div className="lg:col-span-5">
-              <TiltCard className="p-7 bg-white">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <TiltCard float floatDelay={-1.4} className="p-7">
+                <div className="flex items-center justify-between border-b border-[var(--line)] pb-4 mb-5 gap-3">
                   <div>
-                    <div className="text-[11px] font-mono font-bold text-sky-600">
-                      STAGE {stage.step} TELEMETRY
+                    <div className="text-[11px] font-mono font-bold text-[var(--plat)] tracking-wide">
+                      STAGE {stage.step} SPEC
                     </div>
-                    <h3 className="font-display text-xl font-black text-slate-900 mt-0.5">
+                    <h3 className="font-display text-xl font-extrabold text-[var(--ink)] mt-1 leading-tight">
                       FAST TARGET Design Token Inspector
                     </h3>
                   </div>
@@ -115,30 +116,32 @@ export const UiUxPage: React.FC<UiUxPageProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/70">
-                    <div className="text-xs font-bold text-slate-500 mb-2">Active Phase</div>
-                    <div className="font-display text-lg font-extrabold text-blue-600">
+                  <div className="p-4 rounded-[20px] bg-[var(--card2)] border border-[var(--line)]">
+                    <div className="text-xs font-bold text-[var(--mute)] mb-1.5">Active Phase</div>
+                    <div className="font-display text-lg font-extrabold zg-text-grad leading-snug">
                       {stage.step}. {stage.name}
                     </div>
-                    <p className="text-xs text-slate-600 mt-1">{stage.summary}</p>
+                    <p className="text-xs text-[var(--mute)] mt-1.5 leading-relaxed font-medium">
+                      {stage.summary}
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2.5">
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                      <div className="text-[10px] text-slate-500">Radius Token</div>
-                      <div className="font-mono text-xs font-bold text-slate-900 mt-0.5 tabular-nums">
+                    <div className="p-3 rounded-[18px] bg-[var(--card2)] border border-[var(--line)]">
+                      <div className="text-[10px] font-semibold text-[var(--mute)]">Radius Token</div>
+                      <div className="font-mono text-xs font-bold text-[var(--ink)] mt-1 tabular-nums">
                         {stage.tokens.radius}
                       </div>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                      <div className="text-[10px] text-slate-500">Contrast</div>
-                      <div className="font-mono text-xs font-bold text-emerald-600 mt-0.5 tabular-nums">
+                    <div className="p-3 rounded-[18px] bg-[var(--card2)] border border-[var(--line)]">
+                      <div className="text-[10px] font-semibold text-[var(--mute)]">Contrast</div>
+                      <div className="font-mono text-xs font-bold text-[var(--em2)] mt-1 tabular-nums">
                         {stage.tokens.contrast}
                       </div>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                      <div className="text-[10px] text-slate-500">Grid Spec</div>
-                      <div className="font-mono text-xs font-bold text-blue-600 mt-0.5">
+                    <div className="p-3 rounded-[18px] bg-[var(--card2)] border border-[var(--line)]">
+                      <div className="text-[10px] font-semibold text-[var(--mute)]">Grid Spec</div>
+                      <div className="font-mono text-xs font-bold text-[var(--plat2)] mt-1">
                         {stage.tokens.grid}
                       </div>
                     </div>
@@ -146,20 +149,36 @@ export const UiUxPage: React.FC<UiUxPageProps> = ({ onNavigate }) => {
 
                   {/* Color Swatch Strip */}
                   <div className="pt-2">
-                    <div className="text-xs font-bold text-slate-700 mb-2">
+                    <div className="text-xs font-bold text-[var(--ink)] mb-2.5">
                       Brand Palette Tokens
                     </div>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-4 gap-2.5">
                       {[
-                        { name: 'Royal', hex: '#2563EB', bg: 'bg-blue-600' },
-                        { name: 'Sky', hex: '#0284C7', bg: 'bg-sky-600' },
-                        { name: 'Obsidian', hex: '#0F172A', bg: 'bg-slate-900' },
-                        { name: 'Canvas', hex: '#F8FAFC', bg: 'bg-slate-100 border border-slate-200' },
+                        {
+                          name: 'Obsidian',
+                          token: '--bg',
+                          bg: 'bg-[var(--bg)] border border-[var(--line-strong)]',
+                        },
+                        {
+                          name: 'Surface',
+                          token: '--card',
+                          bg: 'bg-[var(--card)] border border-[var(--line-strong)]',
+                        },
+                        {
+                          name: 'Platinum',
+                          token: '--plat',
+                          bg: 'bg-[var(--plat)] shadow-[var(--shadow-glow-plat)]',
+                        },
+                        {
+                          name: 'Emerald',
+                          token: '--em',
+                          bg: 'bg-[var(--em)] shadow-[var(--shadow-hot)]',
+                        },
                       ].map((c) => (
                         <div key={c.name} className="space-y-1">
-                          <div className={`h-8 rounded-xl ${c.bg}`} />
-                          <div className="text-[10px] font-bold text-slate-800">{c.name}</div>
-                          <div className="text-[10px] font-mono text-slate-500">{c.hex}</div>
+                          <div className={`h-9 rounded-xl ${c.bg}`} />
+                          <div className="text-[10px] font-bold text-[var(--ink)]">{c.name}</div>
+                          <div className="text-[10px] font-mono text-[var(--mute)]">{c.token}</div>
                         </div>
                       ))}
                     </div>
@@ -192,14 +211,16 @@ export const UiUxPage: React.FC<UiUxPageProps> = ({ onNavigate }) => {
                 desc: 'Cohesive logos, corporate guidelines, and commercial packaging built to command instant trust in MENA & global markets.',
               },
             ].map((pillar, i) => (
-              <TiltCard key={pillar.title} className="p-7">
-                <SquircleIcon size="md" variant={i === 0 ? 'blue' : i === 1 ? 'dark' : 'emerald'}>
+              <TiltCard key={pillar.title} float floatDelay={i * -2.1} className="p-7">
+                <SquircleIcon size="md" variant={i === 0 ? 'blue' : i === 1 ? 'amber' : 'emerald'}>
                   {pillar.icon}
                 </SquircleIcon>
-                <h3 className="font-display text-xl font-extrabold text-slate-900 mt-5">
+                <h3 className="font-display text-xl font-extrabold text-[var(--ink)] mt-5 leading-snug">
                   {pillar.title}
                 </h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{pillar.desc}</p>
+                <p className="text-sm text-[var(--mute)] mt-2 leading-relaxed font-medium">
+                  {pillar.desc}
+                </p>
               </TiltCard>
             ))}
           </div>

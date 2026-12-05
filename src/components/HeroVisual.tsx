@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
+import { readCssToken } from '../data/themeTokens';
 
 interface SpherePoint {
   x: number;
   y: number;
   z: number;
   size: number;
-  isRoyal: boolean;
+  tone: 'plat' | 'plat2' | 'em';
 }
 
 export const HeroVisual: React.FC = () => {
@@ -17,13 +18,19 @@ export const HeroVisual: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const platRgb = readCssToken('--plat-rgb', '174, 184, 204');
+    const plat2Rgb = readCssToken('--plat2-rgb', '238, 242, 250');
+    const em2Rgb = readCssToken('--em2-rgb', '52, 211, 153');
+    const platHex = readCssToken('--plat', '#aeb8cc');
+    const em2Hex = readCssToken('--em2', '#34d399');
+
     let animationFrameId = 0;
     let mouseX = 0;
     let mouseY = 0;
     let targetMouseX = 0;
     let targetMouseY = 0;
 
-    // 140 Fibonacci-distributed points on a unit sphere
     const COUNT = 140;
     const points: SpherePoint[] = [];
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -35,8 +42,8 @@ export const HeroVisual: React.FC = () => {
         x: Math.cos(theta) * radiusAtY,
         y,
         z: Math.sin(theta) * radiusAtY,
-        size: i % 5 === 0 ? 2.8 : 1.9,
-        isRoyal: i % 3 === 0,
+        size: i % 5 === 0 ? 3 : 2,
+        tone: i % 9 === 0 ? 'em' : i % 2 === 0 ? 'plat' : 'plat2',
       });
     }
 
@@ -63,18 +70,20 @@ export const HeroVisual: React.FC = () => {
     window.addEventListener('resize', handleResize);
     canvas.addEventListener('mousemove', handlePointerMove);
 
-    let angleY = 0;
-    let angleX = 0.22;
+    let angleY = 0.4;
+    const angleX = 0.24;
 
     const render = () => {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       ctx.clearRect(0, 0, width, height);
 
-      mouseX += (targetMouseX - mouseX) * 0.06;
-      mouseY += (targetMouseY - mouseY) * 0.06;
+      if (!prefersReduced) {
+        mouseX += (targetMouseX - mouseX) * 0.06;
+        mouseY += (targetMouseY - mouseY) * 0.06;
+        angleY += 0.004;
+      }
 
-      angleY += 0.0042;
       const effX = angleX + mouseY * 0.5;
       const effY = angleY + mouseX * 0.7;
 
@@ -82,23 +91,27 @@ export const HeroVisual: React.FC = () => {
       const cy = height / 2;
       const sphereRadius = Math.min(width, height) * 0.34;
 
-      // Soft ambient core glow
-      const glow = ctx.createRadialGradient(cx, cy, sphereRadius * 0.1, cx, cy, sphereRadius * 1.4);
-      glow.addColorStop(0, 'rgba(56, 189, 248, 0.18)');
-      glow.addColorStop(0.55, 'rgba(37, 99, 235, 0.06)');
-      glow.addColorStop(1, 'rgba(248, 250, 252, 0)');
+      const glow = ctx.createRadialGradient(cx, cy, sphereRadius * 0.1, cx, cy, sphereRadius * 1.45);
+      glow.addColorStop(0, `rgba(${platRgb}, 0.16)`);
+      glow.addColorStop(0.55, `rgba(${em2Rgb}, 0.06)`);
+      glow.addColorStop(1, 'rgba(6, 7, 11, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
-      // Two tilted orbiting ellipses
-      const drawOrbit = (tiltRad: number, rotSpeed: number, color: string) => {
+      const drawOrbit = (
+        tiltRad: number,
+        rotSpeed: number,
+        stroke: string,
+        dot: string,
+        haloRgb: string
+      ) => {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(tiltRad);
         ctx.beginPath();
         ctx.ellipse(0, 0, sphereRadius * 1.24, sphereRadius * 0.42, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.25;
         ctx.setLineDash([5, 6]);
         ctx.stroke();
         ctx.setLineDash([]);
@@ -107,18 +120,18 @@ export const HeroVisual: React.FC = () => {
         const sx = Math.cos(satAngle) * sphereRadius * 1.24;
         const sy = Math.sin(satAngle) * sphereRadius * 0.42;
         ctx.beginPath();
-        ctx.arc(sx, sy, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#0284C7';
+        ctx.arc(sx, sy, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = dot;
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(sx, sy, 8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.arc(sx, sy, 9, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${haloRgb}, 0.24)`;
         ctx.fill();
         ctx.restore();
       };
 
-      drawOrbit(-0.42 + mouseY * 0.15, 2.2, 'rgba(37, 99, 235, 0.24)');
-      drawOrbit(0.56 - mouseX * 0.15, -1.7, 'rgba(2, 132, 199, 0.22)');
+      drawOrbit(-0.42 + mouseY * 0.15, 2.1, `rgba(${platRgb}, 0.36)`, platHex, platRgb);
+      drawOrbit(0.56 - mouseX * 0.15, -1.7, `rgba(${em2Rgb}, 0.28)`, em2Hex, em2Rgb);
 
       const cosY = Math.cos(effY);
       const sinY = Math.sin(effY);
@@ -130,7 +143,6 @@ export const HeroVisual: React.FC = () => {
         const z1 = p.z * cosY + p.x * sinY;
         const y2 = p.y * cosX - z1 * sinX;
         const z2 = z1 * cosX + p.y * sinX;
-
         const scale = 2.6 / (2.6 - z2);
         return {
           px: cx + x1 * sphereRadius * scale,
@@ -138,11 +150,10 @@ export const HeroVisual: React.FC = () => {
           z: z2,
           scale,
           size: p.size,
-          isRoyal: p.isRoyal,
+          tone: p.tone,
         };
       });
 
-      // Interconnecting network lines
       ctx.lineWidth = 0.85;
       for (let i = 0; i < projected.length; i++) {
         const a = projected[i];
@@ -155,9 +166,9 @@ export const HeroVisual: React.FC = () => {
           const distSq = dx * dx + dy * dy;
           const maxDist = sphereRadius * 0.42;
           if (distSq < maxDist * maxDist) {
-            const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.26 * ((a.z + b.z + 2) / 3);
+            const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.28 * ((a.z + b.z + 2) / 3);
             if (alpha > 0.02) {
-              ctx.strokeStyle = `rgba(37, 99, 235, ${alpha.toFixed(3)})`;
+              ctx.strokeStyle = `rgba(${platRgb}, ${alpha.toFixed(3)})`;
               ctx.beginPath();
               ctx.moveTo(a.px, a.py);
               ctx.lineTo(b.px, b.py);
@@ -167,22 +178,26 @@ export const HeroVisual: React.FC = () => {
         }
       }
 
-      // Draw sorted sphere nodes
       projected.sort((a, b) => a.z - b.z);
       for (const p of projected) {
-        const depthAlpha = Math.max(0.2, Math.min(1, (p.z + 1.2) / 2.1));
+        const depthAlpha = Math.max(0.24, Math.min(1, (p.z + 1.2) / 2.1));
         ctx.beginPath();
         ctx.arc(p.px, p.py, p.size * p.scale, 0, Math.PI * 2);
-        ctx.fillStyle = p.isRoyal
-          ? `rgba(37, 99, 235, ${depthAlpha.toFixed(2)})`
-          : `rgba(14, 165, 233, ${depthAlpha.toFixed(2)})`;
+        ctx.fillStyle =
+          p.tone === 'plat'
+            ? `rgba(${platRgb}, ${depthAlpha.toFixed(2)})`
+            : p.tone === 'plat2'
+              ? `rgba(${plat2Rgb}, ${depthAlpha.toFixed(2)})`
+              : `rgba(${em2Rgb}, ${depthAlpha.toFixed(2)})`;
         ctx.fill();
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReduced) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
-    animationFrameId = requestAnimationFrame(render);
+    render();
 
     return () => {
       cancelAnimationFrame(animationFrameId);
@@ -192,10 +207,10 @@ export const HeroVisual: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[440px] lg:h-[480px] rounded-3xl bg-gradient-to-br from-white via-sky-50/50 to-blue-50/70 border border-slate-200/80 shadow-[0_24px_60px_-15px_rgba(37,99,235,0.14)] overflow-hidden">
+    <div className="zg-glass relative w-full h-[300px] sm:h-[340px] overflow-hidden">
       <canvas ref={canvasRef} className="w-full h-full block cursor-grab active:cursor-grabbing" />
-      <div className="pointer-events-none absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-slate-500">
-        <span className="font-medium text-slate-700">Global Trade &amp; Digital Mesh</span>
+      <div className="pointer-events-none absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-[var(--mute)]">
+        <span className="font-bold text-[var(--ink)]">Global Trade &amp; Digital Mesh</span>
         <span className="tabular-nums">140 Nodes · Interactive 3D Sphere</span>
       </div>
     </div>

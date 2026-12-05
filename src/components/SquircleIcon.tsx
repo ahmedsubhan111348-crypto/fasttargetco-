@@ -24,53 +24,60 @@ const VARIANT_FILLS: Record<
   { from: string; to: string; textClass: string; shadow: string; stroke?: string }
 > = {
   blue: {
-    from: '#2563EB',
-    to: '#0284C7',
-    textClass: 'text-white',
-    shadow: 'drop-shadow(0 8px 16px rgba(37,99,235,0.28))',
+    from: 'var(--sq-plat-a)',
+    to: 'var(--sq-plat-b)',
+    textClass: 'text-[var(--ink-dark)]',
+    shadow: 'drop-shadow(0 10px 20px rgba(0,0,0,0.65))',
+    stroke: 'var(--plat-line-strong)',
   },
   white: {
-    from: '#FFFFFF',
-    to: '#F1F5F9',
-    textClass: 'text-blue-600',
-    shadow: 'drop-shadow(0 6px 14px rgba(15,23,42,0.08))',
-    stroke: '#E2E8F0',
+    from: 'var(--sq-obs-a)',
+    to: 'var(--sq-obs-b)',
+    textClass: 'text-[var(--plat2)]',
+    shadow: 'drop-shadow(0 8px 18px rgba(0,0,0,0.6))',
+    stroke: 'var(--plat-line)',
   },
   glow: {
-    from: '#38BDF8',
-    to: '#2563EB',
-    textClass: 'text-white',
-    shadow: 'drop-shadow(0 10px 22px rgba(56,189,248,0.4))',
+    from: 'var(--sq-plat-a)',
+    to: 'var(--sq-em-a)',
+    textClass: 'text-[var(--ink-dark)]',
+    shadow: 'drop-shadow(0 12px 24px rgba(0,0,0,0.68))',
+    stroke: 'var(--plat-line-strong)',
   },
   emerald: {
-    from: '#10B981',
-    to: '#059669',
-    textClass: 'text-white',
-    shadow: 'drop-shadow(0 8px 16px rgba(16,185,129,0.28))',
+    from: 'var(--sq-em-a)',
+    to: 'var(--sq-em-b)',
+    textClass: 'text-[var(--ink-em)]',
+    shadow: 'drop-shadow(0 10px 20px rgba(0,0,0,0.65))',
+    stroke: 'var(--em-line)',
   },
   dark: {
-    from: '#1E293B',
-    to: '#0F172A',
-    textClass: 'text-sky-300',
-    shadow: 'drop-shadow(0 8px 18px rgba(15,23,42,0.28))',
+    from: 'var(--sq-obs-a)',
+    to: 'var(--sq-obs-b)',
+    textClass: 'text-[var(--plat2)]',
+    shadow: 'drop-shadow(0 10px 20px rgba(0,0,0,0.72))',
+    stroke: 'var(--plat-line)',
   },
   amber: {
-    from: '#F59E0B',
-    to: '#D97706',
-    textClass: 'text-white',
-    shadow: 'drop-shadow(0 8px 16px rgba(245,158,11,0.28))',
+    from: 'var(--sq-steel-a)',
+    to: 'var(--sq-steel-b)',
+    textClass: 'text-[var(--ink-dark)]',
+    shadow: 'drop-shadow(0 10px 20px rgba(0,0,0,0.65))',
+    stroke: 'var(--plat-line)',
   },
   rose: {
-    from: '#F43F5E',
-    to: '#E11D48',
-    textClass: 'text-white',
-    shadow: 'drop-shadow(0 8px 16px rgba(244,63,94,0.28))',
+    from: 'var(--sq-slate-a)',
+    to: 'var(--sq-slate-b)',
+    textClass: 'text-[var(--plat2)]',
+    shadow: 'drop-shadow(0 10px 20px rgba(0,0,0,0.65))',
+    stroke: 'var(--plat-line)',
   },
   slate: {
-    from: '#64748B',
-    to: '#334155',
-    textClass: 'text-white',
-    shadow: 'drop-shadow(0 8px 16px rgba(51,65,85,0.24))',
+    from: 'var(--sq-slate-a)',
+    to: 'var(--sq-slate-b)',
+    textClass: 'text-[var(--plat)]',
+    shadow: 'drop-shadow(0 10px 20px rgba(0,0,0,0.65))',
+    stroke: 'var(--line-strong)',
   },
 };
 
@@ -99,16 +106,16 @@ export const SquircleIcon: React.FC<SquircleIconProps> = ({
             <stop offset="100%" stopColor={style.to} />
           </linearGradient>
           <linearGradient id={`sq-sheen-${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.35" />
-            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.04" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--sq-sheen)" stopOpacity="0.28" />
+            <stop offset="50%" stopColor="var(--sq-sheen)" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="var(--sq-sheen)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
           d="M 50,0 C 78,0 100,22 100,50 C 100,78 78,100 50,100 C 22,100 0,78 0,50 C 0,22 22,0 50,0 Z"
           fill={`url(#sq-grad-${uid})`}
-          stroke={style.stroke || 'rgba(255,255,255,0.22)'}
-          strokeWidth={style.stroke ? '2' : '1.5'}
+          stroke={style.stroke || 'var(--line-strong)'}
+          strokeWidth={style.stroke ? '2.2' : '1.6'}
         />
         <path
           d="M 50,2 C 76,2 96,20 98,46 C 72,38 28,38 2,46 C 4,20 24,2 50,2 Z"

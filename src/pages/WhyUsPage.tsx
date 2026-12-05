@@ -12,18 +12,16 @@ interface WhyUsPageProps {
 
 export const WhyUsPage: React.FC<WhyUsPageProps> = ({ onNavigate }) => {
   return (
-    <div className="pt-28 sm:pt-32 pb-24 space-y-20">
-      {/* Hero */}
+    <div className="pt-28 sm:pt-36 pb-20 space-y-20">
+      {/* Centered Hero */}
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <div className="text-xs font-bold uppercase tracking-widest text-blue-600">
-              Why Partner With FAST TARGET CO
-            </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.06]">
-              ENGINEERED ACCOUNTABILITY ACROSS CODE &amp; COMMERCE
+          <div className="zg-section-head-tight">
+            <div className="zg-kicker">Why Partner With FAST TARGET CO</div>
+            <h1 className="zg-hd-page">
+              Engineered accountability across code &amp; commerce
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="zg-hd-intro text-base sm:text-lg">
               Businesses choose FAST TARGET CO because we replace fragmented freelancers and slow
               traditional agencies with senior engineering, transparent milestones, and dual-hub
               execution.
@@ -37,14 +35,19 @@ export const WhyUsPage: React.FC<WhyUsPageProps> = ({ onNavigate }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {WHY_US_PILLARS.map((pillar, idx) => (
-              <TiltCard key={pillar.title} className="p-6">
-                <SquircleIcon size="md" variant={idx % 2 === 0 ? 'blue' : 'dark'}>
+              <TiltCard key={pillar.title} float floatDelay={(idx % 3) * -1.8} className="p-7">
+                <SquircleIcon
+                  size="md"
+                  variant={idx % 3 === 0 ? 'blue' : idx % 3 === 1 ? 'emerald' : 'amber'}
+                >
                   <Award className="w-5 h-5" />
                 </SquircleIcon>
-                <h2 className="font-display text-xl font-extrabold text-slate-900 mt-4">
+                <h2 className="font-display text-xl font-extrabold text-[var(--ink)] mt-4 leading-snug">
                   {pillar.title}
                 </h2>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{pillar.desc}</p>
+                <p className="text-sm text-[var(--mute)] mt-2 leading-relaxed font-medium">
+                  {pillar.desc}
+                </p>
               </TiltCard>
             ))}
           </div>
@@ -53,44 +56,44 @@ export const WhyUsPage: React.FC<WhyUsPageProps> = ({ onNavigate }) => {
 
       {/* Agency Comparison Matrix Table */}
       <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-widest text-sky-600 mb-2">
-              Agency Comparison Matrix
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-black text-slate-900">
-              FAST TARGET CO VS TRADITIONAL ALTERNATIVES
-            </h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="zg-section-head">
+            <div className="zg-kicker">Agency Comparison Matrix</div>
+            <h2 className="zg-hd">Fast Target Co vs traditional alternatives</h2>
+            <p className="zg-hd-intro text-sm sm:text-base">
+              A straightforward look at how our integrated dual-hub model compares to fragmented
+              vendors.
+            </p>
           </div>
 
-          <div className="rounded-3xl bg-white border border-slate-200/80 shadow-[0_18px_48px_-16px_rgba(15,23,42,0.08)] overflow-x-auto">
+          <div className="zg-glass-strong overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80">
-                  <th className="py-4 px-6 font-display text-sm font-extrabold text-slate-900">
+                <tr className="border-b border-[var(--line)] bg-[var(--card2)]">
+                  <th className="py-4 px-6 font-display text-sm font-extrabold text-[var(--ink)]">
                     Evaluation Criteria
                   </th>
-                  <th className="py-4 px-6 font-display text-sm font-extrabold text-blue-700 bg-blue-50/60">
+                  <th className="py-4 px-6 font-display text-sm font-extrabold text-[var(--plat2)] bg-[var(--plat-soft)]">
                     FAST TARGET CO
                   </th>
-                  <th className="py-4 px-6 font-display text-sm font-bold text-slate-500">
+                  <th className="py-4 px-6 font-display text-sm font-bold text-[var(--mute)]">
                     Traditional Agency / Freelancers
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-[var(--line)] text-sm">
                 {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature}>
-                    <td className="py-4 px-6 font-semibold text-slate-900">{row.feature}</td>
-                    <td className="py-4 px-6 bg-blue-50/30 font-semibold text-blue-900">
+                  <tr key={row.feature} className="hover:bg-[var(--plat-soft)] transition-colors">
+                    <td className="py-4 px-6 font-bold text-[var(--ink)]">{row.feature}</td>
+                    <td className="py-4 px-6 bg-[var(--plat-soft)] font-semibold text-[var(--ink)]">
                       <span className="inline-flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[var(--em2)] shrink-0" />
                         <span>{row.ftc}</span>
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-slate-500">
+                    <td className="py-4 px-6 text-[var(--mute)] font-medium">
                       <span className="inline-flex items-center gap-2">
-                        <XCircle className="w-4 h-4 text-slate-400 shrink-0" />
+                        <XCircle className="w-4 h-4 text-[var(--mute)]/70 shrink-0" />
                         <span>{row.traditional}</span>
                       </span>
                     </td>
@@ -104,43 +107,53 @@ export const WhyUsPage: React.FC<WhyUsPageProps> = ({ onNavigate }) => {
 
       {/* 3 Client Testimonials */}
       <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">
-                Verified Client Outcomes
-              </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-black text-slate-900">
-                TRUSTED BY COMMERCIAL &amp; DIGITAL LEADERS
-              </h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="zg-section-head">
+            <div className="zg-kicker">Verified Client Outcomes</div>
+            <h2 className="zg-hd">Trusted by commercial &amp; digital leaders</h2>
+            <p className="zg-hd-intro text-sm sm:text-base">
+              Hear directly from managing directors and procurement leads operating across Dubai and
+              Pakistan.
+            </p>
+            <div className="mt-6 flex justify-center">
+              <LuxuryButton
+                onClick={() => onNavigate('contact')}
+                squircleIcon={<ShieldCheck className="w-3.5 h-3.5" />}
+              >
+                Start Your Engagement
+              </LuxuryButton>
             </div>
-            <LuxuryButton
-              onClick={() => onNavigate('contact')}
-              squircleIcon={<ShieldCheck className="w-3.5 h-3.5" />}
-            >
-              Start Your Engagement
-            </LuxuryButton>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <TiltCard key={t.name} className="p-7 flex flex-col justify-between">
+            {TESTIMONIALS.map((t, idx) => (
+              <TiltCard
+                key={t.name}
+                float
+                floatDelay={idx * -2.0}
+                className="p-7 flex flex-col justify-between"
+              >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <SquircleIcon size="sm" variant="blue">
+                    <SquircleIcon
+                      size="sm"
+                      variant={idx === 0 ? 'blue' : idx === 1 ? 'emerald' : 'amber'}
+                    >
                       <Quote className="w-4 h-4" />
                     </SquircleIcon>
-                    <span className="text-xs font-bold text-emerald-700 tabular-nums">
+                    <span className="px-3 py-1 rounded-full bg-[var(--card2)] border border-[var(--line)] text-xs font-extrabold zg-text-grad tabular-nums">
                       {t.metric}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-700 leading-relaxed">“{t.quote}”</p>
+                  <p className="text-sm text-[var(--ink-soft)] leading-relaxed font-medium">
+                    “{t.quote}”
+                  </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-100">
-                  <div className="font-display text-base font-extrabold text-slate-900">
+                <div className="mt-6 pt-4 border-t border-[var(--line)]">
+                  <div className="font-display text-base font-extrabold text-[var(--ink)]">
                     {t.name}
                   </div>
-                  <div className="text-xs text-slate-500 mt-0.5">{t.role}</div>
+                  <div className="text-xs font-semibold text-[var(--mute)] mt-0.5">{t.role}</div>
                 </div>
               </TiltCard>
             ))}

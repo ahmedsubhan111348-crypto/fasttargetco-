@@ -3,7 +3,9 @@ import { Building2, Compass, Globe2, MapPin, Phone, ShieldCheck, Target } from '
 import { TiltCard } from '../components/TiltCard';
 import { SquircleIcon } from '../components/SquircleIcon';
 import { LuxuryButton } from '../components/LuxuryButton';
+import { PhotoFrame } from '../components/PhotoFrame';
 import { BRAND, STATS } from '../data/siteData';
+import { IMAGE_CONFIG } from '../data/imageConfig';
 import { useAuth } from '../context/AuthContext';
 import type { PageId } from '../types';
 
@@ -15,19 +17,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   const { requestAuthBeforeCall } = useAuth();
 
   return (
-    <div className="pt-28 sm:pt-32 pb-24 space-y-20">
+    <div className="pt-28 sm:pt-36 pb-20 space-y-20">
       {/* Corporate Overview */}
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white border border-slate-200/80 shadow-[0_18px_48px_-16px_rgba(15,23,42,0.08)] p-8 sm:p-12 lg:p-14">
-            <div className="max-w-3xl space-y-5">
-              <div className="text-xs font-bold uppercase tracking-widest text-blue-600">
-                About FAST TARGET CO (General Trading)
-              </div>
-              <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.08]">
-                A DUAL-ENGINE AGENCY FOR GLOBAL TRADE &amp; DIGITAL EXCELLENCE
+          <div className="zg-glass p-7 sm:p-12 lg:p-14 space-y-10">
+            <div className="zg-section-head-tight">
+              <div className="zg-kicker">About FAST TARGET CO (General Trading)</div>
+              <h1 className="zg-hd-page">
+                A dual-engine agency for global trade &amp; digital excellence
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              <p className="zg-hd-intro text-base sm:text-lg">
                 {BRAND.legalName} was founded on a singular conviction: modern enterprises should
                 not have to choose between commercial supply chain reliability and world-class
                 digital engineering. We bridge physical general trading across the Middle East and
@@ -36,13 +36,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-8 border-t border-slate-100">
+            <PhotoFrame
+              asset={IMAGE_CONFIG.banner.aboutCorridor}
+              aspectClass="h-52 sm:h-72 lg:h-80"
+              caption="Dubai HQ · Islamabad & Lahore Engineering"
+              priority
+            />
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 pt-4 border-t border-[var(--line)]">
               {STATS.map((stat) => (
-                <div key={stat.label}>
-                  <div className="font-display text-3xl font-black text-blue-600 tabular-nums">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm font-bold text-slate-900 mt-1">{stat.label}</div>
+                <div
+                  key={stat.label}
+                  className="p-4 sm:p-5 rounded-[22px] bg-[var(--card2)] border border-[var(--line)] text-left"
+                >
+                  <div className="zg-stat-num tabular-nums">{stat.value}</div>
+                  <div className="text-sm font-bold text-[var(--ink)] mt-1.5">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -53,35 +61,44 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* Mission & Vision Dual Cards */}
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="zg-section-head">
+            <div className="zg-kicker">Purpose &amp; Direction</div>
+            <h2 className="zg-hd">Guided by clarity and outcomes</h2>
+            <p className="zg-hd-intro text-sm sm:text-base">
+              Every line of code and every commercial invoice serves one goal: measurable, durable
+              momentum for our partners.
+            </p>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <TiltCard className="p-8 sm:p-10">
+            <TiltCard float floatDelay={0} className="p-8 sm:p-10 text-left">
               <SquircleIcon size="lg" variant="blue">
                 <Target className="w-7 h-7" />
               </SquircleIcon>
-              <div className="text-xs font-bold uppercase tracking-widest text-blue-600 mt-6">
+              <div className="text-xs font-bold tracking-wider text-[var(--plat)] mt-6">
                 Our Mission
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900 mt-2">
-                ENGINEER MOMENTUM FOR AMBITIOUS BUSINESSES
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-2 leading-tight">
+                Engineer momentum for ambitious businesses
+              </h3>
+              <p className="text-sm sm:text-base text-[var(--mute)] mt-4 leading-relaxed font-medium">
                 To equip commercial brands, logistics operators, and digital ventures with resilient
                 software, authoritative brand design, and transparent cross-border trading
                 corridors—turning complex operational goals into measurable revenue.
               </p>
             </TiltCard>
 
-            <TiltCard className="p-8 sm:p-10">
-              <SquircleIcon size="lg" variant="dark">
+            <TiltCard float floatDelay={-2.6} className="p-8 sm:p-10 text-left">
+              <SquircleIcon size="lg" variant="amber">
                 <Compass className="w-7 h-7" />
               </SquircleIcon>
-              <div className="text-xs font-bold uppercase tracking-widest text-sky-600 mt-6">
+              <div className="text-xs font-bold tracking-wider text-[var(--plat)] mt-6">
                 Our Vision
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900 mt-2">
-                THE PREMIER MENA–SOUTH ASIA TECH &amp; TRADE PARTNER
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-2 leading-tight">
+                The premier MENA–South Asia tech &amp; trade partner
+              </h3>
+              <p className="text-sm sm:text-base text-[var(--mute)] mt-4 leading-relaxed font-medium">
                 To set the regional benchmark where international general trading and next-generation
                 digital products operate seamlessly together—anchored in Dubai’s commercial hub and
                 powered by elite engineering talent in Pakistan.
@@ -94,37 +111,39 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* Strategic Footprint */}
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-sky-600 mb-2">
-                Strategic Footprint
-              </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-                TWO REGIONAL DESKS. ONE UNIFIED STANDARD.
-              </h2>
+          <div className="zg-section-head">
+            <div className="zg-kicker">Strategic Footprint</div>
+            <h2 className="zg-hd">Two regional desks. One standard.</h2>
+            <p className="zg-hd-intro text-sm sm:text-base">
+              Connected daily across Gulf and South Asian business hours for faster quoting, builds,
+              and port-to-port oversight.
+            </p>
+            <div className="mt-6 flex justify-center">
+              <LuxuryButton onClick={() => onNavigate('contact')}>
+                Connect With Our Team
+              </LuxuryButton>
             </div>
-            <LuxuryButton onClick={() => onNavigate('contact')}>Connect With Our Team</LuxuryButton>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <TiltCard className="p-8">
+            <TiltCard float floatDelay={-0.6} className="p-8 text-left">
               <div className="flex items-start justify-between gap-4">
                 <SquircleIcon size="lg" variant="blue">
                   <Building2 className="w-6 h-6" />
                 </SquircleIcon>
-                <span className="text-xs font-bold text-blue-600">UAE Operations Hub</span>
+                <span className="text-xs font-bold text-[var(--plat)]">UAE Operations Hub</span>
               </div>
-              <h3 className="font-display text-2xl font-extrabold text-slate-900 mt-5">
+              <h3 className="font-display text-2xl font-extrabold text-[var(--ink)] mt-5">
                 Dubai, United Arab Emirates
               </h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+              <p className="text-sm text-[var(--mute)] mt-2 leading-relaxed font-medium">
                 Regional Operations &amp; Trade Hub overseeing GCC enterprise client accounts,
                 general trading procurement, Jebel Ali logistics coordination, and commercial
                 escrow compliance.
               </p>
-              <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs text-slate-600">
-                  <MapPin className="w-4 h-4 text-blue-600" />
+              <div className="mt-6 pt-5 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs text-[var(--mute)] font-medium">
+                  <MapPin className="w-4 h-4 text-[var(--plat)]" />
                   <span>Dubai, United Arab Emirates · {BRAND.uaeEmail}</span>
                 </div>
                 <LuxuryButton
@@ -143,24 +162,26 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               </div>
             </TiltCard>
 
-            <TiltCard className="p-8">
+            <TiltCard float floatDelay={-2.4} className="p-8 text-left">
               <div className="flex items-start justify-between gap-4">
                 <SquircleIcon size="lg" variant="emerald">
                   <Globe2 className="w-6 h-6" />
                 </SquircleIcon>
-                <span className="text-xs font-bold text-emerald-700">Engineering &amp; South Asia Desk</span>
+                <span className="text-xs font-bold text-[var(--em2)]">
+                  Engineering &amp; South Asia Desk
+                </span>
               </div>
-              <h3 className="font-display text-2xl font-extrabold text-slate-900 mt-5">
+              <h3 className="font-display text-2xl font-extrabold text-[var(--ink)] mt-5">
                 Islamabad / Lahore, Pakistan
               </h3>
-              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+              <p className="text-sm text-[var(--mute)] mt-2 leading-relaxed font-medium">
                 Digital Engineering &amp; Tech Studio housing our senior full-stack web engineers,
                 iOS/Android mobile architects, UI/UX product designers, and Karachi port export
                 coordinators.
               </p>
-              <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs text-slate-600">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <div className="mt-6 pt-5 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs text-[var(--mute)] font-medium">
+                  <ShieldCheck className="w-4 h-4 text-[var(--em2)]" />
                   <span>Islamabad / Lahore · {BRAND.pakistanEmail}</span>
                 </div>
                 <LuxuryButton

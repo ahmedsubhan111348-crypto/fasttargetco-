@@ -1,67 +1,82 @@
 import React, { useRef, useState } from 'react';
-import { motion } from 'motion/react';
 
 interface TiltCardProps {
   children: React.ReactNode;
   className?: string;
   onClick?: () => void;
-  maxTilt?: number;
+  float?: boolean;
+  floatDelay?: number;
 }
 
 export const TiltCard: React.FC<TiltCardProps> = ({
   children,
   className = '',
   onClick,
-  maxTilt = 7,
+  float = false,
+  floatDelay = 0,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50, active: false });
+  const [glare, setGlare] = useState({ x: 50, y: 50, active: false });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * maxTilt * 2;
-    const rotateX = (0.5 - py) * maxTilt * 2;
-    setTilt({
-      rotateX,
-      rotateY,
-      glareX: px * 100,
-      glareY: py * 100,
+    setGlare({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
       active: true,
     });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50, active: false });
+    setGlare({ x: 50, y: 50, active: false });
   };
 
-  return (
-    <motion.div
+  const cardBody = (
+    <div
       ref={cardRef}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
       onClick={onClick}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={{
-        rotateX: tilt.rotateX,
-        rotateY: tilt.rotateY,
-      }}
-      transition={{ type: 'spring', stiffness: 260, damping: 24, mass: 0.5 }}
-      style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
-      className={`relative rounded-3xl bg-white border border-slate-200/80 shadow-[0_12px_36px_-12px_rgba(15,23,42,0.08)] overflow-hidden transition-shadow hover:shadow-[0_22px_48px_-14px_rgba(37,99,235,0.16)] ${
-        onClick ? 'cursor-pointer' : ''
+      className={`zg-glass zg-card-lift relative h-full overflow-hidden ${
+        onClick ? 'cursor-pointer text-left' : ''
       } ${className}`}
     >
       <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-200 z-10"
         style={{
-          opacity: tilt.active ? 1 : 0,
-          background: `radial-gradient(circle 280px at ${tilt.glareX}% ${tilt.glareY}%, rgba(56, 189, 248, 0.14), rgba(37, 99, 235, 0.04) 45%, transparent 80%)`,
+          opacity: glare.active ? 1 : 0,
+          background: `radial-gradient(circle 280px at ${glare.x}% ${glare.y}%, rgba(var(--plat-rgb), 0.14), rgba(var(--em2-rgb), 0.05) 48%, transparent 80%)`,
         }}
       />
       <div className="relative z-20 h-full">{children}</div>
-    </motion.div>
+    </div>
   );
+
+  if (float) {
+    return (
+      <div
+        className="zg-card-float-wrap h-full"
+        style={{ animationDelay: `${floatDelay}s` }}
+      >
+        {cardBody}
+      </div>
+    );
+  }
+
+  return cardBody;
 };

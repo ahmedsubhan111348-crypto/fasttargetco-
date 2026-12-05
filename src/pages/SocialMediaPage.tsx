@@ -29,39 +29,36 @@ export const SocialMediaPage: React.FC<SocialMediaPageProps> = ({ onNavigate }) 
   const estLeads = Math.round(estClicks * 0.085);
 
   return (
-    <div className="pt-28 sm:pt-32 pb-24 space-y-20">
-      {/* Hero + Simulated Instagram/Reels Feed + Growth Impact Calculator */}
+    <div className="pt-28 sm:pt-36 pb-20 space-y-20">
+      {/* Centered Hero + Simulated Instagram/Reels Feed + Growth Impact Calculator */}
       <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left: Hero + Growth Impact Calculator */}
-            <div className="lg:col-span-7 space-y-8">
-              <div className="space-y-4">
-                <div className="text-xs font-bold uppercase tracking-widest text-blue-600">
-                  Social Media Management &amp; Performance Ads
-                </div>
-                <h1 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.06]">
-                  CONTENT AUTHORITY MEETS MEASURABLE LEAD GENERATION
-                </h1>
-                <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                  We pair thumb-stopping Reels and executive brand storytelling with precision
-                  Meta, Google, and LinkedIn paid funnels that convert attention into commercial
-                  inquiries.
-                </p>
-              </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="zg-section-head-tight">
+            <div className="zg-kicker">Social Media Management &amp; Performance Ads</div>
+            <h1 className="zg-hd-page">
+              Content authority meets measurable lead generation
+            </h1>
+            <p className="zg-hd-intro text-base sm:text-lg">
+              We pair thumb-stopping Reels and executive brand storytelling with precision Meta,
+              Google, and LinkedIn paid funnels that convert attention into commercial inquiries.
+            </p>
+          </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left: Growth Impact Calculator */}
+            <div className="lg:col-span-7 space-y-8">
               {/* Interactive Growth Impact Calculator */}
-              <div className="rounded-3xl bg-white border border-slate-200/80 shadow-[0_18px_48px_-16px_rgba(15,23,42,0.08)] p-6 sm:p-8 space-y-6">
+              <div className="zg-glass-strong p-6 sm:p-8 space-y-6 text-left">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-sky-600">
+                    <div className="text-xs font-bold tracking-wider text-[var(--plat)]">
                       Interactive Growth Impact Calculator
                     </div>
-                    <h2 className="font-display text-2xl font-black text-slate-900 mt-0.5">
+                    <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1 leading-tight">
                       Monthly Campaign Budget Simulator
-                    </h2>
+                    </h3>
                   </div>
-                  <div className="font-display text-2xl font-black text-blue-600 tabular-nums">
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold zg-text-grad tabular-nums">
                     {budget >= 15000 ? '$15,000+' : `$${budget.toLocaleString()}`}
                   </div>
                 </div>
@@ -75,9 +72,9 @@ export const SocialMediaPage: React.FC<SocialMediaPageProps> = ({ onNavigate }) 
                     value={budget}
                     onChange={(e) => setBudget(Number(e.target.value))}
                     aria-label="Monthly advertising budget slider"
-                    className="w-full accent-blue-600 cursor-pointer"
+                    className="w-full accent-[var(--plat)] cursor-pointer h-2"
                   />
-                  <div className="flex justify-between text-xs font-medium text-slate-500 mt-1.5 tabular-nums">
+                  <div className="flex justify-between text-xs font-semibold text-[var(--mute)] mt-2 tabular-nums">
                     <span>$500</span>
                     <span>$5,000</span>
                     <span>$10,000</span>
@@ -85,22 +82,25 @@ export const SocialMediaPage: React.FC<SocialMediaPageProps> = ({ onNavigate }) 
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/70">
-                    <div className="text-xs text-slate-500">Est. Impressions</div>
-                    <div className="font-display text-2xl font-black text-slate-900 mt-1 tabular-nums">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                  <div className="p-4 rounded-[22px] bg-[var(--card2)] border border-[var(--line)]">
+                    <div className="text-xs font-semibold text-[var(--mute)]">Est. Impressions</div>
+                    <div className="font-display text-2xl sm:text-3xl font-extrabold zg-text-grad mt-1.5 tabular-nums">
                       {estImpressions.toLocaleString()}+
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/70">
-                    <div className="text-xs text-slate-500">Targeted Clicks</div>
-                    <div className="font-display text-2xl font-black text-blue-600 mt-1 tabular-nums">
+                  <div className="p-4 rounded-[22px] bg-[var(--card2)] border border-[var(--line)]">
+                    <div className="text-xs font-semibold text-[var(--mute)]">Targeted Clicks</div>
+                    <div className="font-display text-2xl sm:text-3xl font-extrabold zg-text-grad mt-1.5 tabular-nums">
                       {estClicks.toLocaleString()}
                     </div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-                    <div className="text-xs text-emerald-800 font-semibold">Qualified Leads</div>
-                    <div className="font-display text-2xl font-black text-emerald-700 mt-1 tabular-nums">
+                  <div
+                    className="p-4 rounded-[22px] border border-[var(--plat-line)]"
+                    style={{ background: 'var(--card-tint)' }}
+                  >
+                    <div className="text-xs font-bold text-[var(--em2)]">Qualified Leads</div>
+                    <div className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mt-1.5 tabular-nums">
                       {estLeads.toLocaleString()}
                     </div>
                   </div>
@@ -123,86 +123,130 @@ export const SocialMediaPage: React.FC<SocialMediaPageProps> = ({ onNavigate }) 
               </div>
             </div>
 
-            {/* Right: Interactive Simulated Instagram/Reels Vertical Feed Card */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[340px] rounded-3xl bg-white border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.16)] overflow-hidden">
-                <div className="px-4 py-3 flex items-center justify-between border-b border-slate-100">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center text-white text-xs font-extrabold">
-                      FT
+            {/* Right: Floating Interactive Simulated Instagram/Reels Vertical Feed Card */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="zg-float-hero w-full max-w-[350px]">
+                <div className="zg-glass-strong overflow-hidden">
+                  <div className="px-4 py-3.5 flex items-center justify-between border-b border-[var(--line)] bg-[var(--card2)]">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-full zg-bg-grad flex items-center justify-center text-[var(--ink-dark)] text-xs font-extrabold shadow-[var(--shadow-glow-plat)]">
+                        FT
+                      </div>
+                      <div>
+                        <div className="text-xs font-extrabold text-[var(--ink)]">fasttarget.co</div>
+                        <div className="text-[10px] font-semibold text-[var(--mute)]">
+                          Dubai · Islamabad
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="text-xs font-bold text-slate-900">fasttarget.co</div>
-                      <div className="text-[10px] text-slate-500">Dubai · Islamabad</div>
-                    </div>
+                    <span className="text-xs font-bold text-[var(--em2)]">Following</span>
                   </div>
-                  <span className="text-xs font-bold text-blue-600">Following</span>
-                </div>
 
-                {/* Vertical Reels Visual Stage */}
-                <div className="relative h-[360px] bg-gradient-to-br from-slate-900 via-blue-950 to-sky-900 p-6 flex flex-col justify-between text-white">
-                  <div className="flex items-center justify-between text-[11px] text-sky-300">
-                    <span className="font-semibold">REELS · SPONSORED FUNNEL</span>
-                    <span className="tabular-nums">4.8x ROAS</span>
-                  </div>
-                  <div className="space-y-3">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 text-xs font-semibold">
-                      <Share2 className="w-3.5 h-3.5 text-sky-300" />
-                      <span>UAE &amp; Global Reach</span>
-                    </div>
-                    <h3 className="font-display text-2xl font-black leading-tight">
-                      SCALING B2B BRANDS ACROSS MENA IN 90 DAYS
-                    </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      Short-form creative hooks + CAPI attribution engineered by FAST TARGET CO.
-                    </p>
-                  </div>
-                  <div className="h-1 w-full bg-white/20 rounded-full overflow-hidden">
-                    <div className="h-full w-3/4 bg-sky-400 rounded-full" />
-                  </div>
-                </div>
+                  {/* Obsidian Platinum Vertical Reels Visual Stage */}
+                  <div
+                    className="relative h-[360px] p-6 flex flex-col justify-between text-[var(--ink)] overflow-hidden"
+                    style={{ background: 'var(--reels-stage)' }}
+                  >
+                    <svg
+                      viewBox="0 0 320 360"
+                      className="absolute inset-0 w-full h-full opacity-25 pointer-events-none"
+                      aria-hidden="true"
+                    >
+                      <circle cx="265" cy="70" r="88" fill="none" stroke="var(--plat)" strokeWidth="1.5" />
+                      <circle cx="265" cy="70" r="54" fill="none" stroke="var(--plat)" strokeWidth="1" />
+                      <path
+                        d="M-10 290 C 80 230, 170 330, 330 245"
+                        fill="none"
+                        stroke="var(--plat)"
+                        strokeWidth="1.5"
+                      />
+                      <path
+                        d="M-10 320 C 90 265, 190 350, 330 278"
+                        fill="none"
+                        stroke="var(--em2)"
+                        strokeWidth="1"
+                      />
+                    </svg>
 
-                {/* Interactive Engagement Footer */}
-                <div className="p-4 space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
+                    <div className="relative z-10 flex items-center justify-between text-[11px] font-bold">
+                      <span className="px-2.5 py-1 rounded-full bg-[var(--card2)]/90 border border-[var(--plat-line)] text-[var(--plat2)]">
+                        REELS · FUNNEL
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-[var(--em-dim)] backdrop-blur-md border border-[var(--em-line)] text-[var(--em2)] tabular-nums">
+                        4.8x ROAS
+                      </span>
+                    </div>
+
+                    <div className="relative z-10 space-y-3">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--plat-dim)] backdrop-blur-md border border-[var(--plat-line)] text-xs font-bold text-[var(--plat2)]">
+                        <Share2 className="w-3.5 h-3.5 text-[var(--plat2)]" />
+                        <span>UAE &amp; Global Reach</span>
+                      </div>
+                      <h3 className="font-display text-2xl font-extrabold leading-[1.06] zg-text-grad">
+                        SCALING B2B BRANDS ACROSS MENA IN 90 DAYS
+                      </h3>
+                      <p className="text-xs text-[var(--ink-soft)] leading-relaxed font-medium">
+                        Short-form creative hooks + CAPI attribution engineered by FAST TARGET CO.
+                      </p>
+                    </div>
+
+                    <div className="relative z-10 h-1.5 w-full bg-[var(--line)] rounded-full overflow-hidden">
+                      <div
+                        className="h-full w-3/4 rounded-full"
+                        style={{ background: 'var(--grad)' }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Interactive Engagement Footer */}
+                  <div className="p-4 space-y-2.5 bg-[var(--card2)] border-t border-[var(--line)]">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <button
+                          type="button"
+                          onClick={() => setLiked((v) => !v)}
+                          aria-label="Toggle like"
+                          className="inline-flex items-center gap-1.5 cursor-pointer group"
+                        >
+                          <Heart
+                            className={`w-5 h-5 transition-transform group-active:scale-125 ${
+                              liked ? 'fill-[var(--danger)] text-[var(--danger)]' : 'text-[var(--plat2)]'
+                            }`}
+                          />
+                        </button>
+                        <MessageCircle className="w-5 h-5 text-[var(--plat2)]" />
+                        <Send className="w-5 h-5 text-[var(--plat2)]" />
+                      </div>
                       <button
                         type="button"
-                        onClick={() => setLiked((v) => !v)}
-                        aria-label="Toggle like"
-                        className="inline-flex items-center gap-1.5 cursor-pointer group"
+                        onClick={() => setSaved((v) => !v)}
+                        aria-label="Toggle bookmark"
+                        className="cursor-pointer"
                       >
-                        <Heart
-                          className={`w-5 h-5 transition-transform group-active:scale-125 ${
-                            liked ? 'fill-rose-500 text-rose-500' : 'text-slate-700'
+                        <Bookmark
+                          className={`w-5 h-5 transition-colors ${
+                            saved ? 'fill-[var(--plat2)] text-[var(--plat2)]' : 'text-[var(--plat2)]'
                           }`}
                         />
                       </button>
-                      <MessageCircle className="w-5 h-5 text-slate-700" />
-                      <Send className="w-5 h-5 text-slate-700" />
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setSaved((v) => !v)}
-                      aria-label="Toggle bookmark"
-                      className="cursor-pointer"
-                    >
-                      <Bookmark
-                        className={`w-5 h-5 ${
-                          saved ? 'fill-blue-600 text-blue-600' : 'text-slate-700'
-                        }`}
-                      />
-                    </button>
+                    <div className="text-xs font-extrabold text-[var(--ink)] tabular-nums">
+                      {likeCount.toLocaleString()} likes
+                    </div>
+                    <p className="text-xs text-[var(--mute)] font-medium leading-relaxed">
+                      <span className="font-bold text-[var(--ink)]">fasttarget.co</span> Turning
+                      creative storytelling into qualified commercial pipeline.
+                    </p>
                   </div>
-                  <div className="text-xs font-bold text-slate-900 tabular-nums">
-                    {likeCount.toLocaleString()} likes
-                  </div>
-                  <p className="text-xs text-slate-600">
-                    <span className="font-bold text-slate-900">fasttarget.co</span> Turning creative
-                    storytelling into qualified commercial pipeline.
-                  </p>
                 </div>
               </div>
+
+              {/* Breathing ellipse shadow under floating Reels card */}
+              <div
+                aria-hidden="true"
+                className="zg-shadow-breathe mt-6 h-6 w-56 rounded-full blur-xl"
+                style={{ background: 'var(--ellipse-shadow)' }}
+              />
             </div>
           </div>
         </div>
@@ -210,26 +254,31 @@ export const SocialMediaPage: React.FC<SocialMediaPageProps> = ({ onNavigate }) 
 
       {/* 8 Social Media Capabilities Cards */}
       <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-widest text-sky-600 mb-2">
-              Full-Funnel Capabilities
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-black text-slate-900">
-              ORGANIC AUTHORITY &amp; PAID PERFORMANCE
-            </h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="zg-section-head">
+            <div className="zg-kicker">Full-Funnel Capabilities</div>
+            <h2 className="zg-hd">Organic authority &amp; paid performance</h2>
+            <p className="zg-hd-intro text-sm sm:text-base">
+              Coordinated creative production, server-side attribution, and clear monthly ROI
+              reporting.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SOCIAL_CAPABILITIES.map((cap, idx) => (
-              <TiltCard key={cap.title} className="p-6">
-                <SquircleIcon size="md" variant={idx % 2 === 0 ? 'blue' : 'emerald'}>
+              <TiltCard key={cap.title} float floatDelay={(idx % 4) * -1.5} className="p-6">
+                <SquircleIcon
+                  size="md"
+                  variant={idx % 3 === 0 ? 'blue' : idx % 3 === 1 ? 'emerald' : 'amber'}
+                >
                   <CheckCircle2 className="w-5 h-5" />
                 </SquircleIcon>
-                <h3 className="font-display text-lg font-extrabold text-slate-900 mt-4">
+                <h3 className="font-display text-lg font-extrabold text-[var(--ink)] mt-4 leading-snug">
                   {cap.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">{cap.desc}</p>
+                <p className="text-xs sm:text-sm text-[var(--mute)] mt-2 leading-relaxed font-medium">
+                  {cap.desc}
+                </p>
               </TiltCard>
             ))}
           </div>
